@@ -8,7 +8,7 @@ var AC_DEFAULT_WIDTH = 520
 var AC_TAB = 26
 var AC_PANEL_ID = 'adresse-cachee-panel'
 var AC_MESSAGE = 'adresse-cachee'
-var AC_VERSION = '2.3.8'
+var AC_VERSION = '2.3.9'
 
 function acDock(px) {
   const root = document.documentElement

@@ -195,7 +195,7 @@ window.addEventListener('resize', () => map.invalidateSize())
 $('help-btn').addEventListener('click', () => { $('help').hidden = false })
 $('help-close').addEventListener('click', () => { $('help').hidden = true })
 $('help').addEventListener('click', e => { if (e.target === $('help')) $('help').hidden = true })
-for (const id of ['donate', 'help-donate', 'help-donate-bottom']) $(id).addEventListener('click', () => openDonate(setStatus))
+for (const id of ['donate', 'donate-form', 'help-donate', 'help-donate-bottom']) $(id).addEventListener('click', () => openDonate(setStatus))
 
 document.querySelector('form').addEventListener('submit', e => { e.preventDefault(); search() })
 const rerun = () => { if (chosen && surfaceInput.value) search() }

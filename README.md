@@ -1,6 +1,8 @@
 # AdresseCachée
 Extension Chrome gratuite : retrouve l'adresse d'une maison ou d'un terrain en vente, cachée dans l'annonce, grâce à la surface et au DPE. Compare les prix, évite les visites inutiles et négocie mieux, en connaissance de cause. Fonctionne sur les principaux sites d'annonces.
 
+☕ [Offrir un café](https://buymeacoffee.com/jallard)
+
 ## Installation
 
 ### Depuis le dépôt
@@ -67,6 +69,9 @@ Aucune donnée personnelle n'est envoyée. Le contenu des annonces reste dans to
 - `data.js`, `store.js`, `groups.js` : téléchargement, mémorisation et combinaisons de parcelles.
 - `providers/` : un fichier par site d'annonces.
 - `leaflet/` : la bibliothèque de carte (sa licence est incluse).
+
+## Soutenir le projet
+Cet outil est gratuit et développé sur mon temps libre. Si il t'a aidé à trouver ta maison, tu peux offrir un café : [buymeacoffee.com/jallard](https://buymeacoffee.com/jallard). Merci pour ton soutien !
 
 ## Licence
 MIT : voir le fichier [LICENSE](LICENSE).
