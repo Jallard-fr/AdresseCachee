@@ -152,39 +152,6 @@ async function search() {
 }
 
 
-// ---------- Mode débogage ----------
-let debugOn = false
-let lastDiagnostic = null
-
-function showDiagnostic(d) {
-  lastDiagnostic = d
-  const found = Object.keys(d.fieldsRead || {})
-  const summary = !d.providerFound
-    ? "Aucun fichier pour ce site : ajoute providers/<domaine>.js (voir le modèle _modele.js)."
-    : d.error ? `Erreur de lecture : ${d.error}`
-    : found.length ? `Lu : ${found.join(', ')}. Manque : ${d.missing.join(', ') || 'rien'}.`
-    : 'Le fichier du site a été trouvé mais n\'a rien lu.'
-  $('debug-summary').textContent = summary
-  $('debug-text').value = JSON.stringify(d, null, 2)
-  $('debug').hidden = !debugOn
-}
-
-$('debug-copy').addEventListener('click', async () => {
-  try {
-    await navigator.clipboard.writeText($('debug-text').value)
-    setStatus('Diagnostic copié : colle-le dans la conversation.')
-  } catch (e) {
-    $('debug-text').select()
-    setStatus('Copie automatique impossible : le texte est sélectionné, copie-le avec Ctrl+C.')
-  }
-})
-
-$('debug-mode').addEventListener('change', async () => {
-  debugOn = $('debug-mode').checked
-  await kv.set('debug', debugOn)
-  if (lastDiagnostic) showDiagnostic(lastDiagnostic)
-})
-
 $('controls-toggle').addEventListener('click', () => {
   const c = $('controls').classList.toggle('collapsed')
   $('controls-toggle').textContent = c ? '▴ Formulaire' : '▾ Réduire'
@@ -207,7 +174,6 @@ window.addEventListener('message', event => {
   if (event.source !== window.parent) return
   const m = event.data
   if (!m || m.source !== 'adresse-cachee') return
-  if (m.diagnostic) showDiagnostic(m.diagnostic)
   // Nouvelle annonce : on efface les valeurs et les parcelles de la précédente.
   chosen = null
   choices = []; renderChoices()
@@ -231,8 +197,6 @@ window.addEventListener('message', event => {
 
 ;(async () => {
   try {
-    debugOn = !!(await kv.get('debug'))
-    $('debug-mode').checked = debugOn
     await loadDirectory(setStatus)
     setStatus('')
   } catch (e) {

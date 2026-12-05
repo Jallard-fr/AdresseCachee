@@ -1,7 +1,7 @@
 {
   "name": "Adresse Cachée",
   "description": "Retrouvez l'adresse d'une maison ou d'un terrain à partir de son annonce.",
-  "version": "2.3.9",
+  "version": "2.4.0",
   "manifest_version": 3,
   "permissions": [
     "activeTab",

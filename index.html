@@ -13,11 +13,6 @@
 <div id="controls">
   <button id="controls-toggle" type="button" title="Réduire / agrandir le formulaire">▾ Réduire</button>
   <div id="status"></div>
-  <div id="debug" hidden>
-    <p id="debug-summary"></p>
-    <textarea id="debug-text" readonly rows="5"></textarea>
-    <button id="debug-copy" type="button">Copier le diagnostic</button>
-  </div>
   <div id="results" style="display: none">
     <button id="previous" type="button" title="Choix précédent">&lt;</button>
     <span id="count">0/0</span>
@@ -51,7 +46,6 @@
       </label>
     </div>
     <input type="submit" value="Chercher">
-    <label class="debug-toggle"><input type="checkbox" id="debug-mode"> Mode débogage (affiche le diagnostic de lecture de l'annonce)</label>
   </form>
   <p class="donate-line"><button id="donate-form" type="button" class="coffee">☕ Offrir un café</button></p>
 </div>
@@ -81,9 +75,9 @@
 
     <h3>2. Utiliser l'outil sur une annonce</h3>
     <ol>
-      <li>Ouvre une annonce (Leboncoin, Bien'ici, SeLoger ou un autre site).</li>
+      <li>Ouvre la page d'une annonce, sur n'importe quel site d'annonces.</li>
       <li>Clique sur l'icône de l'extension : ce panneau s'ouvre à droite et la page se décale à gauche.</li>
-      <li>Sur Leboncoin, Bien'ici et SeLoger, la commune, la surface du terrain et les étiquettes DPE et GES sont préremplies quand le site le permet. Sinon, saisis-les à la main depuis l'annonce.</li>
+      <li>Sur certains sites (Leboncoin, PAP, SeLoger, Notaires, Bien'ici), la commune, la surface du terrain et les étiquettes DPE et GES sont préremplies automatiquement. Sur les autres, ou si un champ reste vide, saisis-les à la main depuis l'annonce.</li>
       <li>Renseigne la <strong>surface du terrain</strong> en m², et si l'annonce les donne, les étiquettes <strong>DPE</strong> et <strong>GES</strong> (lettres A à G).</li>
       <li>Si le DPE ou le GES ne sont pas renseignés, laisse-les vides : la recherche se fait alors sur la surface seule.</li>
       <li>Coche <em>« ±5 % »</em> si la surface de l'annonce peut être légèrement fausse : la recherche accepte alors les terrains de 5 % plus petits ou plus grands.</li>
@@ -106,13 +100,7 @@
       <li>La languette <strong>‹ / ›</strong> (ou un nouveau clic sur l'icône de l'extension) masque ou affiche le panneau.</li>
     </ul>
 
-    <h3>5. Si l'outil ne lit pas l'annonce</h3>
-    <ol>
-      <li>Coche <em>« Mode débogage »</em> sous le formulaire, puis clique sur l'icône de l'extension sur l'annonce.</li>
-      <li>Clique sur <em>« Copier le diagnostic »</em> et envoie ce texte : il indique ce qui a été lu, ce qui manque et quelques textes de la page, sans téléphone ni e-mail.</li>
-    </ol>
-
-    <h3>6. Trouver le propriétaire d'une parcelle</h3>
+    <h3>5. Trouver le propriétaire d'une parcelle</h3>
     <p>Une fois la bonne maison repérée, tu peux demander qui en est propriétaire. Note la <strong>section et le numéro</strong> de la parcelle, affichés sur la carte, puis :</p>
     <ol>
       <li><strong>En mairie :</strong> adresse-toi au service d'urbanisme ou au secrétariat. Pour une personne physique, la mairie peut communiquer le nom du propriétaire d'une parcelle. Appelle d'abord pour connaître les horaires et les pièces à présenter.</li>

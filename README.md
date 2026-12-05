@@ -40,10 +40,12 @@ Tu peux saisir un nom ou un code postal. Les données d'une commune sont gardée
 ## Pour quels biens ?
 Maisons (maison, villa, mas, ferme, propriété) et terrains, dès que l'annonce indique la surface du terrain. L'outil ne convient pas aux appartements.
 
-## Sites compatibles
-Leboncoin, Bien'ici, SeLoger, PAP et Notaires (immobilier.notaires.fr). Chaque site a son fichier dans `providers/`.
+## Sites d'annonces
+L'outil fonctionne sur tous les sites d'annonces : la commune, la surface du terrain et les étiquettes DPE et GES peuvent toujours être saisies à la main.
 
-## Ajouter un site (sans toucher au reste du code)
+Sur certains sites, ces champs sont remplis automatiquement : Leboncoin, PAP, SeLoger, Notaires (immobilier.notaires.fr) et Bien'ici. Le remplissage automatique dépend de la structure de chaque site : si un site change sa page, les champs peuvent ne plus se remplir, et il suffit de les saisir.
+
+## Ajouter le remplissage automatique d'un site
 Le nom du fichier est le domaine du site, sans « www. », suivi de `.js` : `leboncoin.fr.js` pour www.leboncoin.fr, `pap.fr.js` pour www.pap.fr.
 
 1. Copie `providers/_modele.js` et renomme la copie avec le domaine du site (par exemple `exemple.fr.js`).
@@ -52,14 +54,6 @@ Le nom du fichier est le domaine du site, sans « www. », suivi de `.js` : `leb
 
 Le fichier `_modele.js` n'est jamais chargé : il ne sert qu'à être copié.
 
-## Mode débogage
-Quand l'outil ne lit pas une annonce :
-1. Coche « Mode débogage » sous le formulaire.
-2. Clique sur l'icône sur l'annonce : le panneau affiche ce qui a été lu et ce qui manque.
-3. Clique sur « Copier le diagnostic » et envoie ce texte pour corriger le fournisseur du site.
-
-Les numéros de téléphone et les adresses e-mail sont masqués dans ce texte. Le bloc de diagnostic n'apparaît que lorsque le mode débogage est actif.
-
 ## Confidentialité
 Aucune donnée personnelle n'est envoyée. Le contenu des annonces reste dans ton navigateur. Seuls des téléchargements de données publiques (parcelles, DPE, communes) sont effectués.
 
@@ -67,7 +61,7 @@ Aucune donnée personnelle n'est envoyée. Le contenu des annonces reste dans to
 - `manifest.json`, `background.js`, `content-script.js` : l'extension et son injection dans les pages.
 - `index.html`, `main.js`, `style.css` : le panneau et la carte.
 - `data.js`, `store.js`, `groups.js` : téléchargement, mémorisation et combinaisons de parcelles.
-- `providers/` : un fichier par site d'annonces.
+- `providers/` : un fichier par site, pour le remplissage automatique.
 - `leaflet/` : la bibliothèque de carte (sa licence est incluse).
 
 ## Soutenir le projet

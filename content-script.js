@@ -8,7 +8,7 @@ var AC_DEFAULT_WIDTH = 520
 var AC_TAB = 26
 var AC_PANEL_ID = 'adresse-cachee-panel'
 var AC_MESSAGE = 'adresse-cachee'
-var AC_VERSION = '2.3.9'
+var AC_VERSION = '2.4.0'
 
 function acDock(px) {
   const root = document.documentElement
@@ -108,51 +108,17 @@ const acRedact = s => String(s)
   .replace(/(?:\+33|\b0)[\d\s.\-]{8,}\d/g, '[téléphone]')
   .replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[e-mail]')
 
-// Textes de la page qui parlent de terrain, DPE, surface ou commune : utiles pour corriger un fournisseur.
-function acSnippets() {
-  const re = /terrain|m²|m2|DPE|GES|kWh|CO₂|CO2|code postal|ville|commune|localisation/i
-  const out = []
-  const walker = document.createTreeWalker(document.body || document.documentElement, NodeFilter.SHOW_TEXT)
-  let node
-  while ((node = walker.nextNode()) && out.length < 40) {
-    const parent = node.parentElement
-    if (!parent || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/.test(parent.tagName)) continue
-    const text = node.textContent.replace(/\s+/g, ' ').trim()
-    if (text.length < 3 || text.length > 160 || !re.test(text)) continue
-    const entry = acRedact(text)
-    if (!out.includes(entry)) out.push(entry)
-  }
-  return out
-}
-
-// Lit l'annonce avec le fournisseur du site et prépare le diagnostic.
+// Lit l'annonce avec le fournisseur du site (remplissage automatique).
 async function acRead() {
   const provider = window.adresseCacheeProvider || null
-  let fields = {}, error = null, providerDebug = null
-  if (provider) {
-    try { fields = (await provider.read(document)) || {} } catch (e) { error = String(e && e.message || e) }
-    if (typeof provider.debug === 'function') {
-      try { providerDebug = await provider.debug(document) } catch (e) { providerDebug = { error: String(e && e.message || e) } }
-    }
-  }
+  if (!provider) return {}
+  let fields = {}
+  try { fields = (await provider.read(document)) || {} } catch (e) { fields = {} }
   for (const k of Object.keys(fields)) {
     if (fields[k] === undefined || fields[k] === null || fields[k] === '') delete fields[k]
     else fields[k] = acRedact(fields[k]).trim()
   }
-  const missing = ['cityText', 'surface', 'energyClass', 'emissionsClass'].filter(k => !fields[k])
-  const diagnostic = {
-    version: AC_VERSION,
-    page: location.origin + location.pathname,
-    title: acRedact(document.title),
-    provider: provider ? provider.name : null,
-    providerFound: !!provider,
-    fieldsRead: fields,
-    missing,
-    error,
-    providerDebug,
-    snippets: acSnippets(),
-  }
-  return { ...fields, diagnostic }
+  return fields
 }
 
 // Relit l'annonce affichée et l'envoie au panneau déjà ouvert.
