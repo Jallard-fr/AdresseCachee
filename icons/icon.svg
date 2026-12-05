@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f7be6"/>
+      <stop offset="1" stop-color="#123f8f"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <!-- parcelle repérée (pointillés) -->
+  <path d="M18 108 L110 108" stroke="#ffffff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9"/>
+  <!-- maison -->
+  <path d="M64 20 L106 56 H95 V98 H33 V56 H22 Z" fill="#ffffff" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
+  <!-- épingle rouge : l'adresse retrouvée -->
+  <path d="M64 108 C64 108 41 87 41 69 A23 23 0 0 1 87 69 C87 87 64 108 64 108 Z" fill="#e5322d" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"/>
+  <!-- trou de serrure : l'adresse « cachée » -->
+  <circle cx="64" cy="66" r="7" fill="#ffffff"/>
+  <path d="M60.5 70 L67.5 70 L69 83 L59 83 Z" fill="#ffffff"/>
+</svg>
