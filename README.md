@@ -43,7 +43,7 @@ Maisons (maison, villa, mas, ferme, propriété) et terrains, dès que l'annonce
 ## Sites d'annonces
 L'outil fonctionne sur tous les sites d'annonces : la commune, la surface du terrain et les étiquettes DPE et GES peuvent toujours être saisies à la main.
 
-Sur certains sites, ces champs sont remplis automatiquement : Leboncoin, PAP, SeLoger, Notaires (immobilier.notaires.fr) et Bien'ici. Le remplissage automatique dépend de la structure de chaque site : si un site change sa page, les champs peuvent ne plus se remplir, et il suffit de les saisir.
+Sur certains sites, ces champs sont remplis automatiquement : Leboncoin, PAP, SeLoger, Notaires (immobilier.notaires.fr), Efficity (efficity.com) et Bien'ici. Le remplissage automatique dépend de la structure de chaque site : si un site change sa page, les champs peuvent ne plus se remplir, et il suffit de les saisir.
 
 ## Ajouter le remplissage automatique d'un site
 Le nom du fichier est le domaine du site, sans « www. », suivi de `.js` : `leboncoin.fr.js` pour www.leboncoin.fr, `pap.fr.js` pour www.pap.fr.
