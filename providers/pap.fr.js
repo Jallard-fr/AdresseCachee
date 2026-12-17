@@ -27,6 +27,10 @@ window.adresseCacheeProvider = {
     const terrain = papTags(doc).map(t => t.match(/terrain\s*([\d\s]+?)\s*m²/i)).find(Boolean)
     if (terrain) fields.surface = terrain[1].replace(/\s/g, '')
 
+    // Surface habitable : la caractéristique « 238 m² » (sans le mot Terrain)
+    const habitable = papTags(doc).map(t => t.match(/^(\d[\d\s]*)\s*m²$/i)).find(Boolean)
+    if (habitable) fields.houseSurface = habitable[1].replace(/\s/g, '')
+
     fields.energyClass = papActiveLetter(doc, '.energy-indice')
     fields.emissionsClass = papActiveLetter(doc, '.ges-indice')
     for (const k of Object.keys(fields)) if (fields[k] === undefined) delete fields[k]

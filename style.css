@@ -96,3 +96,10 @@ html, body { height: 100%; width: 100%; margin: 0; padding: 0; font-family: syst
 .debug-toggle { flex-direction: row !important; align-items: center; gap: 8px; font-size: 12px !important; font-weight: 500 !important; color: var(--muted) !important; }
 
 .donate-line { margin: 10px 0 0; text-align: center; }
+
+#house-table-wrap { max-height: 180px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; }
+#house-table { width: 100%; border-collapse: collapse; font-size: 12px; color: var(--fg); }
+#house-table th, #house-table td { padding: 4px 6px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+#house-table th { position: sticky; top: 0; background: var(--chip); }
+#house-table tbody tr { cursor: pointer; }
+#house-table tbody tr:hover, #house-table tbody tr.active { background: var(--chip); }

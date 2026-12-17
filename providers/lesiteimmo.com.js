@@ -1,6 +1,6 @@
 (() => {
 // Fournisseur « lesiteimmo.com » (le nom du fichier = le domaine du site, sans www).
-// Lit la fiche d'annonce Lesiteimmo : commune, terrain (quand la description le donne), DPE et GES.
+// Lit la fiche d'annonce Lesiteimmo : commune, terrain (quand la description le donne), surface habitable, DPE et GES.
 
 const liText = el => (el?.textContent || '').replace(/\s+/g, ' ').trim()
 
@@ -11,22 +11,27 @@ const liLetter = (doc, label) => {
   return /^[A-G]$/.test(v) ? v : undefined
 }
 
+// Données structurées de la page (type Accommodation : adresse et surface habitable).
+const liAccommodation = doc => [...doc.querySelectorAll('script[type="application/ld+json"]')]
+  .map(s => { try { return JSON.parse(s.textContent) } catch (e) { return null } })
+  .find(j => j?.['@type'] === 'Accommodation' && j.address) || null
+
 window.adresseCacheeProvider = {
   name: 'Lesiteimmo',
   read(doc) {
     const fields = {}
+    const acc = liAccommodation(doc)
 
     // Commune : « Bollène (84500) » sous le titre « Localisation », sinon les données structurées de la page.
     let loc = liText(doc.querySelector('#location-title')?.nextElementSibling).match(/^(.+?)\s*\((\d{5})\)/)
-    if (!loc) {
-      const ld = [...doc.querySelectorAll('script[type="application/ld+json"]')]
-        .map(s => { try { return JSON.parse(s.textContent) } catch (e) { return null } })
-        .find(j => j?.['@type'] === 'Accommodation' && j.address)
-      if (ld?.address?.addressLocality && ld.address.postalCode) {
-        loc = [null, ld.address.addressLocality, ld.address.postalCode]
-      }
+    if (!loc && acc?.address?.addressLocality && acc.address.postalCode) {
+      loc = [null, acc.address.addressLocality, acc.address.postalCode]
     }
     if (loc) fields.cityText = `${loc[1]} ${loc[2]}`
+
+    // Surface habitable : données structurées (floorSize), en m²
+    const hab = Number(acc?.floorSize?.value)
+    if (Number.isFinite(hab) && hab > 0) fields.houseSurface = String(hab)
 
     // Surface du terrain : la description indique « parcelle de N m² » ou « terrain de N m² ».
     // On ne lit que la description pour ne pas confondre avec les autres annonces de la page.

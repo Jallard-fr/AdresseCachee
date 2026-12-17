@@ -18,6 +18,7 @@
     <span id="count">0/0</span>
     <button id="next" type="button" title="Choix suivant">&gt;</button>
   </div>
+  <div id="house-table-wrap" style="display: none"><table id="house-table"></table></div>
   <form id="search-form">
     <div class="row">
       <label>Commune (nom ou code postal)
@@ -38,6 +39,12 @@
       </label>
       <label>GES
         <select id="emissions-class"><option></option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select>
+      </label>
+    </div>
+    <div class="row" id="house-row">
+      <label>Surface de la maison (m²) <input type="number" id="house-surface" min="0" style="width: 9ch"></label>
+      <label>Tolérance
+        <select id="house-tolerance"><option value="5" selected>±5 %</option><option value="10">±10 %</option></select>
       </label>
     </div>
     <div id="choices-row" style="display: none">
@@ -79,6 +86,7 @@
       <li>Clique sur l'icône de l'extension : ce panneau s'ouvre à droite et la page se décale à gauche.</li>
       <li>Sur certains sites (Leboncoin, PAP, SeLoger, Notaires, Efficity, Lesiteimmo, Bien'ici), la commune, la surface du terrain et les étiquettes DPE et GES sont préremplies automatiquement. Sur les autres, ou si un champ reste vide, saisis-les à la main depuis l'annonce.</li>
       <li>Renseigne la <strong>surface du terrain</strong> en m², et si l'annonce les donne, les étiquettes <strong>DPE</strong> et <strong>GES</strong> (lettres A à G).</li>
+      <li>Renseigne la <strong>surface de la maison</strong> (surface habitable) pour chercher les maisons dont la surface est à ±5 % (ou ±10 %, dans le menu Tolérance). Les points bleus deviennent alors les maisons correspondantes du registre DPE, et le tableau les liste avec leur surface, leur DPE et leur GES.</li>
       <li>Si le DPE ou le GES ne sont pas renseignés, laisse-les vides : la recherche se fait alors sur la surface seule.</li>
       <li>Coche <em>« ±5 % »</em> si la surface de l'annonce peut être légèrement fausse : la recherche accepte alors les terrains de 5 % plus petits ou plus grands.</li>
       <li>Choisis le nombre maximal de parcelles (1 à 5) : l'outil propose toutes les combinaisons de parcelles voisines qui donnent cette surface.</li>
@@ -88,7 +96,8 @@
     <h3>3. Lire le résultat</h3>
     <ul>
       <li>La liste <strong>« Choix trouvés »</strong> affiche toutes les combinaisons trouvées, de la parcelle seule au regroupement le plus grand, avec leur surface totale. Choisis-en une : elle est entourée en rouge, et chaque parcelle porte son numéro (section et numéro).</li>
-      <li>Les boutons &lt; et &gt; passent d'un choix à l'autre.</li>
+      <li>Les boutons &lt; et &gt; passent d'un choix à l'autre, et les flèches <strong>←</strong> et <strong>→</strong> du clavier font la même chose.</li>
+      <li>Dans le tableau des maisons, clique sur une ligne pour aller directement à cette maison.</li>
       <li><strong>Points bleus</strong> : ce sont des maisons dont le DPE est disponible et correspond à tes étiquettes. Clique sur un point pour voir son adresse, sa surface habitable et son DPE.</li>
       <li><strong>Le bon candidat</strong> est en général là où une parcelle rouge et un point bleu se trouvent au même endroit.</li>
       <li>Utilise le sélecteur en bas à droite de la carte pour passer de la photo aérienne au plan, et le lien <em>« Google Maps »</em> pour voir la parcelle en cours.</li>

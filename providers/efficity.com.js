@@ -34,6 +34,10 @@ window.adresseCacheeProvider = {
     fields.energyClass = efActiveLetter(dpe?.querySelector('.energy-class-container'))
     fields.emissionsClass = efActiveLetter(dpe?.querySelector('.climate-class-container'))
 
+    // Surface habitable : dans le titre « Maison 6 pièces - 212 m² »
+    const hab = efText(doc.querySelector('.program-details-title')).match(/(\d[\d\s]*)\s*m\s*[²2]/)
+    if (hab) { const s = hab[1].replace(/\D/g, ''); if (s) fields.houseSurface = s }
+
     for (const k of Object.keys(fields)) if (fields[k] === undefined) delete fields[k]
     return fields
   },
