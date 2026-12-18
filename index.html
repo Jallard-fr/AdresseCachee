@@ -19,6 +19,11 @@
     <button id="next" type="button" title="Choix suivant">&gt;</button>
   </div>
   <div id="house-table-wrap" style="display: none"><table id="house-table"></table></div>
+  <div id="mode-tabs" role="tablist">
+    <button type="button" class="tab active" data-mode="dpe">Recherche par DPE</button>
+    <button type="button" class="tab" data-mode="terrain">Recherche par terrain</button>
+    <button type="button" class="tab" data-mode="both">Recherche sur les 2</button>
+  </div>
   <form id="search-form">
     <div class="row">
       <label>Commune (nom ou code postal)
@@ -26,14 +31,22 @@
       </label>
     </div>
     <div id="city-suggest"></div>
-    <div class="row">
-      <label>Terrain (m²) <input type="number" id="surface" min="0" style="width: 8ch"></label>
-      <label><input type="checkbox" id="tolerance"> ±5 % sur la surface</label>
+    <div class="row" data-modes="terrain both">
+      <label>Surface de la parcelle (m²) <input type="number" id="surface" min="0" style="width: 9ch"></label>
+      <label>Tolérance
+        <select id="terrain-tolerance"><option value="1" selected>±1 %</option><option value="5">±5 %</option><option value="10">±10 %</option><option value="15">±15 %</option></select>
+      </label>
       <label>Parcelles max
-        <select id="max-group"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option></select>
+        <select id="max-group"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
       </label>
     </div>
-    <div class="row" id="dpe-row">
+    <div class="row" data-modes="dpe both" id="house-row">
+      <label>Surface de la maison (m²) <input type="number" id="house-surface" min="0" style="width: 9ch"></label>
+      <label>Tolérance
+        <select id="house-tolerance"><option value="5" selected>±5 %</option><option value="10">±10 %</option><option value="15">±15 %</option></select>
+      </label>
+    </div>
+    <div class="row" data-modes="dpe both" id="dpe-row">
       <label>DPE
         <select id="energy-class"><option></option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select>
       </label>
@@ -41,11 +54,13 @@
         <select id="emissions-class"><option></option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select>
       </label>
     </div>
-    <div class="row" id="house-row">
-      <label>Surface de la maison (m²) <input type="number" id="house-surface" min="0" style="width: 9ch"></label>
-      <label>Tolérance
-        <select id="house-tolerance"><option value="5" selected>±5 %</option><option value="10">±10 %</option></select>
-      </label>
+    <div class="row" data-modes="dpe both">
+      <label>Construit entre <input type="number" id="year-min" min="1800" max="2100" placeholder="min" style="width: 7ch"></label>
+      <label>et <input type="number" id="year-max" min="1800" max="2100" placeholder="max" style="width: 7ch"></label>
+    </div>
+    <div class="row" data-modes="dpe both">
+      <label>DPE réalisé du <input type="date" id="date-from"></label>
+      <label>au <input type="date" id="date-to"></label>
     </div>
     <div id="choices-row" style="display: none">
       <label>Choix trouvés
@@ -85,11 +100,12 @@
       <li>Ouvre la page d'une annonce, sur n'importe quel site d'annonces.</li>
       <li>Clique sur l'icône de l'extension : ce panneau s'ouvre à droite et la page se décale à gauche.</li>
       <li>Sur certains sites (Leboncoin, PAP, SeLoger, Notaires, Efficity, Lesiteimmo, Bien'ici), la commune, la surface du terrain et les étiquettes DPE et GES sont préremplies automatiquement. Sur les autres, ou si un champ reste vide, saisis-les à la main depuis l'annonce.</li>
-      <li>Renseigne la <strong>surface du terrain</strong> en m², et si l'annonce les donne, les étiquettes <strong>DPE</strong> et <strong>GES</strong> (lettres A à G).</li>
-      <li>Renseigne la <strong>surface de la maison</strong> (surface habitable) pour chercher les maisons dont la surface est à ±5 % (ou ±10 %, dans le menu Tolérance). Les points bleus deviennent alors les maisons correspondantes du registre DPE, et le tableau les liste avec leur surface, leur DPE et leur GES.</li>
+      <li>Choisis l'onglet : <strong>Recherche par DPE</strong>, <strong>Recherche par terrain</strong> ou <strong>Recherche sur les 2</strong> (maisons situées dans un regroupement de parcelles correspondant au terrain).</li>
+      <li>Onglet <strong>DPE</strong> : renseigne la <strong>surface de la maison</strong> (surface habitable) et choisis la tolérance (±5 % par défaut, ±10 % ou ±15 %). Tu peux aussi filtrer par étiquettes DPE et GES, par année de construction (min et max) et par date de réalisation du DPE. Un DPE sans année reste dans les résultats.</li>
+      <li>Onglet <strong>terrain</strong> : renseigne la <strong>surface de la parcelle</strong> en m², le nombre maximal de parcelles à regrouper (2 par défaut) et la tolérance (±1 % par défaut, puis ±5 %, ±10 % ou ±15 %).</li>
       <li>Si le DPE ou le GES ne sont pas renseignés, laisse-les vides : la recherche se fait alors sur la surface seule.</li>
-      <li>Coche <em>« ±5 % »</em> si la surface de l'annonce peut être légèrement fausse : la recherche accepte alors les terrains de 5 % plus petits ou plus grands.</li>
-      <li>Choisis le nombre maximal de parcelles (1 à 5) : l'outil propose toutes les combinaisons de parcelles voisines qui donnent cette surface.</li>
+      <li>Dans l'onglet terrain, la tolérance commence à ±1 % : élargis-la à ±5 %, ±10 % ou ±15 % si la surface de l'annonce peut être imprécise.</li>
+      <li>Le nombre maximal de parcelles (1 à 5, 2 par défaut) fixe la taille des regroupements proposés, uniquement avec des parcelles voisines.</li>
       <li>Clique sur <em>« Chercher »</em>.</li>
     </ol>
 
@@ -98,7 +114,8 @@
       <li>La liste <strong>« Choix trouvés »</strong> affiche toutes les combinaisons trouvées, de la parcelle seule au regroupement le plus grand, avec leur surface totale. Choisis-en une : elle est entourée en rouge, et chaque parcelle porte son numéro (section et numéro).</li>
       <li>Les boutons &lt; et &gt; passent d'un choix à l'autre, et les flèches <strong>←</strong> et <strong>→</strong> du clavier font la même chose.</li>
       <li>Dans le tableau des maisons, clique sur une ligne pour aller directement à cette maison.</li>
-      <li><strong>Points bleus</strong> : ce sont des maisons dont le DPE est disponible et correspond à tes étiquettes. Clique sur un point pour voir son adresse, sa surface habitable et son DPE.</li>
+      <li><strong>Points bleus</strong> : ce sont des maisons dont le DPE est disponible et correspond à tes critères. Clique sur un point pour voir son adresse, sa surface habitable et son DPE.</li>
+      <li>Le tableau <strong>« Les biens trouvés »</strong> liste les maisons avec leur surface, l'écart à ta surface, leur DPE, leur GES et l'année de construction. Clique sur une ligne pour aller à la maison.</li>
       <li><strong>Le bon candidat</strong> est en général là où une parcelle rouge et un point bleu se trouvent au même endroit.</li>
       <li>Utilise le sélecteur en bas à droite de la carte pour passer de la photo aérienne au plan, et le lien <em>« Google Maps »</em> pour voir la parcelle en cours.</li>
     </ul>

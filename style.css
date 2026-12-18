@@ -103,3 +103,7 @@ html, body { height: 100%; width: 100%; margin: 0; padding: 0; font-family: syst
 #house-table th { position: sticky; top: 0; background: var(--chip); }
 #house-table tbody tr { cursor: pointer; }
 #house-table tbody tr:hover, #house-table tbody tr.active { background: var(--chip); }
+
+#mode-tabs { display: flex; gap: 4px; margin: 0 0 6px }
+#mode-tabs .tab { flex: 1; padding: 6px 4px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--fg); cursor: pointer; font-size: 12px }
+#mode-tabs .tab.active { background: var(--chip); font-weight: 600 }
