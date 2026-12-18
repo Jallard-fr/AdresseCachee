@@ -161,7 +161,7 @@ function parcelIndicesAt(pt, data) {
 const dpeFilterActive = () => !!(energyClassInput.value || emissionsClassInput.value || yearMinInput.value || yearMaxInput.value || dateFromInput.value || dateToInput.value)
 
 // Maisons du registre DPE qui passent les filtres DPE, GES, année de construction et date du DPE.
-// Année vide : le DPE reste dans les résultats. Date vide quand une plage est saisie : le DPE est écarté.
+// Année ou date vide : le DPE reste dans les résultats.
 function dpeCandidates(data) {
   const yMin = yearMinInput.valueAsNumber, yMax = yearMaxInput.valueAsNumber
   const from = dateFromInput.value, to = dateToInput.value
@@ -175,9 +175,8 @@ function dpeCandidates(data) {
       if (Number.isFinite(yMin) && y < yMin) return false
       if (Number.isFinite(yMax) && y > yMax) return false
     }
-    if (from || to) {
-      const d = String(p['Date_établissement_DPE'] ?? '').slice(0, 10)
-      if (!d) return false
+    const d = String(p['Date_établissement_DPE'] ?? '').slice(0, 10)
+    if (d) {
       if (from && d < from) return false
       if (to && d > to) return false
     }
